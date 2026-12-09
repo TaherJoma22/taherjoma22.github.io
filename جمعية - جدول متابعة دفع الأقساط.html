@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جمعية - جدول متابعة دفع الأقساط</title>
+<meta name="claude:search" content="جدول جمعية لمتابعة دفع الأقساط الشهرية من 12-2026 إلى 03-2028. يضغط المشترك على المربع فتظهر علامة صح، ويمكن كتابة الأسماء، والبيانات تُحفظ دائماً. بألوان العنابي والكريمي مع زهور.">
+<style>
+:root{--m:#7a1236;--g:#c9a24b;--ok:#1f8f5f;--cr:#fbf3e4;--t:#3b0d1e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#efe3d0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--t);padding:10px}
+#card{max-width:1200px;margin:auto;background:var(--cr);border:2px solid var(--g);border-radius:18px;padding:12px;position:relative}
+.fl{position:absolute;top:8px;font-size:34px}.fl.r{right:12px}.fl.l{left:12px}
+.title{background:var(--m);color:#fff;text-align:center;border-radius:40px;padding:6px 20px;font-size:32px;font-weight:800;max-width:300px;margin:0 auto;border:3px solid var(--g)}
+.sub{text-align:center;font-weight:700;color:var(--m);margin:8px 0 8px;font-size:17px;line-height:1.5}
+.pc{display:flex;align-items:center;gap:10px;margin:0 auto 10px;max-width:520px;font-weight:700;color:var(--m);font-size:14px}
+.bar{flex:1;height:12px;background:#ead8bd;border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--ok));transition:width .3s}
+.wrap{overflow-x:auto;border-radius:10px;border:1.5px solid var(--m);-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1000px;background:#fffaf0}
+th{background:var(--m);color:#fff;font-size:12px;padding:8px 3px;white-space:nowrap}
+th.cur{background:var(--g);color:var(--m)}
+td{border-bottom:1px solid #e6d3b3;border-left:1px solid #efe1c8;text-align:center;padding:0;height:40px}
+tr:nth-child(even) td{background:#fbf1de}
+.sx{position:sticky;z-index:2;font-weight:700}
+.nm{right:0;min-width:120px;width:120px}
+.no{right:120px;min-width:56px;width:56px;box-shadow:-3px 0 5px -3px #0003}
+td.sx{background:#f6e7cc!important}
+th.sx{z-index:3}
+input.n{width:100%;border:0;background:transparent;padding:10px 6px;font:inherit;text-align:center;color:var(--t)}
+input.n:focus{outline:2px solid var(--g);border-radius:6px}
+.cell{width:32px;height:32px;margin:auto;border:2px solid var(--m);border-radius:7px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:.12s}
+.cell:active{transform:scale(.88)}
+.cell.on{background:#e6f7ee;border-color:var(--ok)}
+.cell.on::after{content:"\2714\FE0E";color:var(--ok);font-weight:900;font-size:24px;line-height:1}
+.thanks{text-align:center;color:var(--m);font-weight:800;font-size:22px;margin-top:10px}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px auto 0;max-width:1200px}
+.btn{background:var(--m);color:#fff;border:0;border-radius:24px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn.l{background:#fff;color:var(--m);border:1.5px solid var(--m)}
+#msg{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--m);color:#fff;text-align:center;font-size:14px;padding:10px 14px;border-radius:14px;box-shadow:0 4px 14px #0004}
+#msg:empty{display:none}
+@media(max-width:600px){.title{font-size:24px}.fl{font-size:24px}}
+</style>
+</head>
+<body>
+<div id="card">
+  <span class="fl r">🌸</span><span class="fl l">🌸</span>
+  <div class="title">جمعية</div>
+  <div class="sub">جدول متابعة دفع الأقساط<br>من 12-2026 إلى 03-2028</div>
+  <div class="pc"><span>نسبة الدفع</span><div class="bar"><i id="fill"></i></div><span id="pct">0%</span></div>
+  <div class="wrap"><table id="tbl"></table></div>
+  <div class="thanks">جزاكم الله خيراً 🌸</div>
+</div>
+<div class="tools">
+  <button class="btn" id="img">📷 حفظ كصورة</button>
+  <button class="btn l" id="reset">تصفير العلامات</button>
+</div>
+<div id="msg"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const rows=["1","2","3","4 (أ)","4 (ب)","5","6","7 (أ)","7 (ب)","8","9","10","11","13 (أ)","13 (ب)","14","15","16"];
+const months=[];for(let i=0;i<16;i++){const y=2026+Math.floor((11+i)/12),m=(11+i)%12+1;months.push((m<10?"0":"")+m+"-"+y)}
+const n=new Date(),cur=String(n.getMonth()+1).padStart(2,"0")+"-"+n.getFullYear();
+let S={},ref=null,pend={};
+const $=id=>document.getElementById(id),msg=t=>{$("msg").textContent=t;setTimeout(()=>{$("msg").textContent=""},4500)};
+
+let h='<thead><tr><th class="sx nm">اسم المشترك</th><th class="sx no">رقم السهم</th>';
+months.forEach(m=>h+=`<th class="${m===cur?"cur":""}">${m}</th>`);
+h+='</tr></thead><tbody>';
+rows.forEach((r,ri)=>{
+  h+=`<tr><td class="sx nm"><input class="n" data-r="${ri}" placeholder="اكتب الاسم" maxlength="30"></td><td class="sx no">${r}</td>`;
+  months.forEach((m,mi)=>h+=`<td><button class="cell" data-k="c_${ri}_${mi}" aria-label="${r} ${m}"></button></td>`);
+  h+='</tr>';
+});
+$("tbl").innerHTML=h+'</tbody>';
+
+function paint(){
+  let paid=0;
+  document.querySelectorAll(".cell").forEach(b=>{const on=!!S[b.dataset.k];b.classList.toggle("on",on);if(on)paid++});
+  document.querySelectorAll("input.n").forEach(i=>{if(document.activeElement!==i)i.value=S["n_"+i.dataset.r]||""});
+  const p=Math.round(paid/(rows.length*months.length)*100);
+  $("pct").textContent=p+"%";$("fill").style.width=p+"%";
+}
+function saveLocal(){try{localStorage.setItem("jamiya2",JSON.stringify(S))}catch(e){}}
+async function write(patch){
+  Object.assign(S,patch);Object.assign(pend,patch);paint();saveLocal();
+  try{ if(ref){ await ref.update(patch); Object.keys(patch).forEach(k=>{if(pend[k]===patch[k])delete pend[k]}); } }
+  catch(e){ try{ await ref.set(Object.assign({},S)); Object.keys(patch).forEach(k=>delete pend[k]); }
+    catch(e2){ msg("تعذّر الحفظ للجميع، العلامة محفوظة على جهازك فقط"); } }
+}
+document.querySelectorAll(".cell").forEach(b=>b.onclick=()=>write({[b.dataset.k]:!S[b.dataset.k]}));
+document.querySelectorAll("input.n").forEach(i=>i.onchange=()=>write({["n_"+i.dataset.r]:i.value.trim()}));
+$("reset").onclick=()=>{
+  const b=$("reset");
+  if(!b.dataset.s){b.dataset.s=1;b.textContent="اضغط مرة أخرى للتأكيد";setTimeout(()=>{delete b.dataset.s;b.textContent="تصفير العلامات"},3500);return}
+  const p={};Object.keys(S).forEach(k=>{if(k[0]==="c")p[k]=false});write(p);
+  delete b.dataset.s;b.textContent="تصفير العلامات";
+};
+$("img").onclick=async()=>{
+  try{
+    const c=await html2canvas($("card"),{scale:2,backgroundColor:"#efe3d0",windowWidth:1200});
+    const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+    const d=await claude.use("downloads");
+    if(d)await d.save({filename:"jamiya.png",data:blob});else msg("الحفظ غير متاح هنا، استخدم لقطة الشاشة");
+  }catch(e){msg("تعذّر حفظ الصورة، استخدم لقطة الشاشة")}
+};
+
+(async()=>{
+  try{S=JSON.parse(localStorage.getItem("jamiya2")||"{}")}catch(e){}
+  paint();
+  let db=null;try{db=await claude.use("db")}catch(e){}
+  if(db){
+    ref=db.doc("jamiya2/state");
+    ref.onSnapshot(s=>{S=Object.assign({},s.exists?(s.data()||{}):{},pend);paint();saveLocal()},()=>{ref=null;msg("الحفظ المشترك غير متاح، الحفظ على جهازك")});
+  }else msg("الحفظ على هذا الجهاز فقط");
+})();
+</script>
+</body>
+</html>
